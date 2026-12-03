@@ -99,11 +99,7 @@ npm run build
 
 ### Main Dashboard
 
-![Speedora Plus Dashboard](screenshots/dashboard.png)
-
-### Speed Test Interface
-
-![Speedora Plus Speed Test](screenshots/speed-test.png)
+<img width="1338" height="759" alt="Screenshot 2026-12-03 220815" src="https://github.com/user-attachments/assets/aef4ffb8-7b08-4edf-b5ca-dc3f7d270e0e" />
 
 ## 🌍 Deployment
 
