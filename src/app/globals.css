@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  --bg-primary: #060924;
+  --bg-radial: #11184c;
+  --card-bg: rgba(18, 23, 66, 0.78);
+  --card-border: rgba(255, 255, 255, 0.07);
+  --accent-coral: #f45b69;
+  --accent-coral-glow: rgba(244, 91, 105, 0.45);
+}
+
+[data-theme="obsidian"] {
+  --bg-primary: #05070d;
+  --bg-radial: #0e1326;
+  --card-bg: rgba(14, 18, 32, 0.85);
+  --card-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: #f8fafc;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.speedora-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(14px);
+}
