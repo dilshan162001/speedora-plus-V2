@@ -143,10 +143,7 @@ export function SpeedDashboard({
           <h1 className="text-2xl font-semibold tracking-[0.18em] text-white uppercase sm:text-3xl">
             SPEED TEST
           </h1>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-slate-400">
-            Real-time browser diagnostics powered by Cloudflare&apos;s global edge
-            network.
-          </p>
+          
         </motion.div>
 
         {/* Error Banner */}
