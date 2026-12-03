@@ -59,6 +59,35 @@ function chooseScaleMax(speed: number): number {
   return 1000;
 }
 
+const ELECTRIC_STYLES = `
+  @keyframes speedoraElectricFlow {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -72; }
+  }
+  @keyframes speedoraElectricPulse {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -36; }
+  }
+  .speedora-electric-flow {
+    animation: speedoraElectricFlow 1.85s linear infinite;
+  }
+  .speedora-electric-pulse {
+    animation: speedoraElectricPulse 1.2s linear infinite;
+  }
+  .speedora-electric-mask-path {
+    transition: stroke-dashoffset 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .speedora-electric-flow,
+    .speedora-electric-pulse {
+      animation: none;
+    }
+    .speedora-electric-mask-path {
+      transition: none;
+    }
+  }
+`;
+
 export function Speedometer({
   phase,
   isRunning,
@@ -85,10 +114,15 @@ export function Speedometer({
     clampedRatio > 0.005
       ? describeArc(cx, cy, arcRadius, START_ANGLE, activeEndAngle)
       : "";
+  const tipPos =
+    clampedRatio > 0.005
+      ? polarToCartesian(cx, cy, arcRadius, activeEndAngle)
+      : null;
 
   const isUpload = phase === "upload";
   const accentPrimary = isUpload ? "#38bdf8" : "#f45b69";
   const accentSecondary = isUpload ? "#818cf8" : "#ff858d";
+  const electricHighlight = isUpload ? "#bae6fd" : "#ffd1d6";
 
   // 8 major intervals (9 labels: 0 .. maxScale) + minor ticks
   const majorCount = 8;
@@ -162,6 +196,7 @@ export function Speedometer({
           role="img"
           aria-label={`Speedometer showing ${liveSpeedMbps.toFixed(1)} Mbps`}
         >
+          <style>{ELECTRIC_STYLES}</style>
           <defs>
             <filter id="coralGlow" x="-30%" y="-30%" width="160%" height="160%">
               <feGaussianBlur stdDeviation="6" result="blur" />
@@ -170,10 +205,47 @@ export function Speedometer({
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
+            <filter id="electricGlow" x="-35%" y="-35%" width="170%" height="170%">
+              <feGaussianBlur stdDeviation="3.2" result="electricBlur" />
+              <feMerge>
+                <feMergeNode in="electricBlur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
             <linearGradient id="gaugeGradient" x1="0%" y1="100%" x2="100%" y2="0%">
               <stop offset="0%" stopColor={accentPrimary} />
               <stop offset="100%" stopColor={accentSecondary} />
             </linearGradient>
+            <linearGradient id="electricGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={accentPrimary} />
+              <stop offset="55%" stopColor={accentSecondary} />
+              <stop offset="100%" stopColor={electricHighlight} />
+            </linearGradient>
+            <linearGradient id="electricCoreGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={accentSecondary} />
+              <stop offset="50%" stopColor={electricHighlight} />
+              <stop offset="100%" stopColor="#ffffff" />
+            </linearGradient>
+            <mask
+              id="electricTrailMask"
+              maskUnits="userSpaceOnUse"
+              x="-20"
+              y="-20"
+              width="400"
+              height="400"
+            >
+              <path
+                d={trackPath}
+                pathLength={1}
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth={28}
+                strokeLinecap="butt"
+                strokeDasharray="1 1"
+                strokeDashoffset={roundCoord(1 - clampedRatio)}
+                className="speedora-electric-mask-path"
+              />
+            </mask>
           </defs>
 
           {/* Radial ticks & numbers */}
@@ -247,6 +319,79 @@ export function Speedometer({
               animate={{ opacity: 1 }}
               transition={{ duration: 0.2 }}
             />
+          )}
+
+          {/* Animated Electric Energy Trail (always mounted & masked to prevent animation restarts) */}
+          <g
+            mask="url(#electricTrailMask)"
+            style={{
+              opacity: clampedRatio > 0.005 ? 1 : 0,
+              transition: "opacity 220ms ease",
+            }}
+          >
+            {/* Soft neon outer aura */}
+            <path
+              d={trackPath}
+              fill="none"
+              stroke="url(#electricGradient)"
+              strokeWidth={3.5}
+              strokeOpacity={0.45}
+              strokeLinecap="round"
+              filter="url(#electricGlow)"
+            />
+            {/* Thin neon energy core filament */}
+            <path
+              d={trackPath}
+              fill="none"
+              stroke="url(#electricCoreGradient)"
+              strokeWidth={1.4}
+              strokeOpacity={0.85}
+              strokeLinecap="round"
+            />
+            {/* Continuous flowing electric current */}
+            <path
+              d={trackPath}
+              fill="none"
+              stroke="url(#electricCoreGradient)"
+              strokeWidth={2.1}
+              strokeLinecap="round"
+              strokeDasharray="28 44"
+              filter="url(#electricGlow)"
+              className="speedora-electric-flow"
+            />
+            {/* Subtle traveling energy pulses */}
+            <path
+              d={trackPath}
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeOpacity={0.88}
+              strokeDasharray="2 34"
+              filter="url(#electricGlow)"
+              className="speedora-electric-pulse"
+            />
+          </g>
+
+          {/* Synchronized Leading Energy Tip */}
+          {tipPos && (
+            <g className="pointer-events-none">
+              <circle
+                cx={tipPos.x}
+                cy={tipPos.y}
+                r={5.5}
+                fill={accentSecondary}
+                fillOpacity={0.38}
+                filter="url(#electricGlow)"
+              />
+              <circle
+                cx={tipPos.x}
+                cy={tipPos.y}
+                r={2.2}
+                fill="#ffffff"
+                fillOpacity={0.95}
+              />
+            </g>
           )}
         </svg>
 
