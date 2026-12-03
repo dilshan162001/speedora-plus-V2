@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Navbar } from "./Navbar";
 import { SpeedDashboard } from "./SpeedDashboard";
 import { ResultsAndSuitability } from "./ResultsAndSuitability";
 import { MetricsGuide } from "./MetricsGuide";
+import { ServerLocationSection } from "./ServerLocationSection";
 import { Footer } from "./Footer";
 import { useSpeedTest } from "@/hooks/useSpeedTest";
 import { useNetworkInfo } from "@/hooks/useNetworkInfo";
@@ -23,6 +24,18 @@ export function SpeedoraApp() {
     stopTest,
   } = useSpeedTest();
   const networkInfo = useNetworkInfo();
+  const { refreshEdgeLocation } = networkInfo;
+  const prevPhaseRef = useRef(phase);
+
+  useEffect(() => {
+    if (
+      prevPhaseRef.current !== phase &&
+      (phase === "latency" || phase === "completed")
+    ) {
+      refreshEdgeLocation();
+    }
+    prevPhaseRef.current = phase;
+  }, [phase, refreshEdgeLocation]);
 
   useEffect(() => {
     if (theme === "obsidian") {
@@ -60,6 +73,7 @@ export function SpeedoraApp() {
           onRetest={startTest}
         />
         <MetricsGuide />
+        <ServerLocationSection networkInfo={networkInfo} />
       </main>
       <Footer />
     </div>

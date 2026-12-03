@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Speedora Plus — Premium Internet Speed Test",
+  title: "Speedora Plus",
   description:
-    "Measure your real-time download speed, upload speed, ping, and jitter with Speedora Plus, powered by Cloudflare global edge infrastructure.",
+    "Measure your real-time download speed, upload speed, ping, and jitter with Speedora Plus.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

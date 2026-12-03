@@ -16,7 +16,7 @@ export function Footer() {
             </span>
           </div>
           <p className="mt-1 text-xs text-slate-500">
-            Powered by Cloudflare browser-based speed diagnostics.
+            Developed by Tharusha Dilshan 
           </p>
         </div>
 
@@ -41,7 +41,7 @@ export function Footer() {
 
         {/* Copyright */}
         <p className="text-xs text-slate-500">
-          © 2026 Speedora Plus. All rights reserved.
+          © Tharusha Dilshan 2026. All rights reserved.
         </p>
       </div>
     </footer>
