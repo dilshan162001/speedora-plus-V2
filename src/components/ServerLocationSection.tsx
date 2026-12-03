@@ -117,7 +117,6 @@ export function ServerLocationSection({
           </p>
         </div>
 
-        {/* Map Legend */}
         <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300">
           <span className="inline-flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-[#38bdf8] shadow-[0_0_8px_#38bdf8]" />
@@ -131,7 +130,6 @@ export function ServerLocationSection({
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Interactive Dark Map Container */}
         <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#070b24] shadow-[0_20px_50px_rgba(3,6,24,0.55)] lg:col-span-8">
           {loading && !canRenderMap ? (
             <div className="flex h-[320px] w-full items-center justify-center sm:h-[380px] lg:h-[420px]">
@@ -166,7 +164,6 @@ export function ServerLocationSection({
           )}
         </div>
 
-        {/* Information Panel */}
         <aside className="speedora-card flex flex-col justify-between rounded-2xl p-6 lg:col-span-4">
           <div>
             <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
@@ -192,7 +189,6 @@ export function ServerLocationSection({
             </div>
 
             <dl className="mt-5 space-y-4">
-              {/* Your Location */}
               <div className="flex items-start gap-3">
                 <Navigation className="mt-0.5 h-4 w-4 shrink-0 text-[#38bdf8]" />
                 <div className="min-w-0 flex-1">
@@ -236,7 +232,6 @@ export function ServerLocationSection({
                 </div>
               </div>
 
-              {/* Connected Cloudflare Data Center */}
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#f45b69]" />
                 <div className="min-w-0 flex-1">
@@ -254,7 +249,6 @@ export function ServerLocationSection({
                 </div>
               </div>
 
-              {/* Data Center Code */}
               <div className="flex items-start gap-3">
                 <Radio className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
                 <div className="min-w-0 flex-1">
@@ -269,7 +263,6 @@ export function ServerLocationSection({
                 </div>
               </div>
 
-              {/* Country */}
               <div className="flex items-start gap-3">
                 <Globe className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
                 <div className="min-w-0 flex-1">
@@ -284,7 +277,6 @@ export function ServerLocationSection({
                 </div>
               </div>
 
-              {/* Straight-line Distance */}
               <div className="flex items-start gap-3">
                 <Ruler className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
                 <div className="min-w-0 flex-1">

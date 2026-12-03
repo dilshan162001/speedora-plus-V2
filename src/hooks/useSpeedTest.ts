@@ -68,7 +68,6 @@ export function useSpeedTest(): UseSpeedTestReturn {
     const ulPoints = results.getUploadBandwidthPoints();
     const latencyPoints = results.getUnloadedLatencyPoints();
 
-    // Update live speedometer needle/arc value with the latest instantaneous sample
     if (activePhase === "download" && dlPoints.length > 0) {
       const latest = dlPoints[dlPoints.length - 1];
       setLiveSpeedMbps(bpsToMbps(latest.bps) ?? downloadMbps ?? 0);
@@ -79,7 +78,6 @@ export function useSpeedTest(): UseSpeedTestReturn {
       setLiveSpeedMbps(downloadMbps ?? 0);
     }
 
-    // Build unified time-series samples for charts
     const maxLen = Math.max(dlPoints.length, ulPoints.length, latencyPoints.length);
     const nextSamples: SpeedSample[] = [];
     for (let i = 0; i < maxLen; i += 1) {
@@ -112,7 +110,6 @@ export function useSpeedTest(): UseSpeedTestReturn {
       return;
     }
 
-    // Pause any previous engine instance before starting fresh
     if (engineRef.current) {
       engineRef.current.pause();
       engineRef.current = null;
@@ -180,7 +177,6 @@ export function useSpeedTest(): UseSpeedTestReturn {
           summary.upload !== undefined ||
           summary.latency !== undefined;
 
-        // If Cloudflare endpoints are completely unreachable, stop gracefully
         if (!hasAnyData && errorCount >= 2) {
           engine.pause();
           const statusNote = status ? ` (HTTP ${status})` : "";

@@ -24,8 +24,8 @@ interface SpeedometerProps {
   onStop: () => void;
 }
 
-const START_ANGLE = 135; // bottom-left
-const SWEEP_ANGLE = 270; // sweeps clockwise to bottom-right (405 deg)
+const START_ANGLE = 135;
+const SWEEP_ANGLE = 270;
 
 function roundCoord(value: number): number {
   return Math.round(value * 10000) / 10000;
@@ -124,7 +124,6 @@ export function Speedometer({
   const accentSecondary = isUpload ? "#818cf8" : "#ff858d";
   const electricHighlight = isUpload ? "#bae6fd" : "#ffd1d6";
 
-  // 8 major intervals (9 labels: 0 .. maxScale) + minor ticks
   const majorCount = 8;
   const totalTicks = majorCount * 5;
 
@@ -182,13 +181,11 @@ export function Speedometer({
 
   return (
     <div className="relative flex flex-col items-center">
-      {/* Subtle concentric radar rings behind gauge (Image 1) */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <div className="h-[340px] w-[340px] rounded-full border border-white/[0.03] sm:h-[410px] sm:w-[410px]" />
         <div className="absolute h-[440px] w-[440px] rounded-full border border-white/[0.02] sm:h-[520px] sm:w-[520px]" />
       </div>
 
-      {/* Main Circular SVG Gauge */}
       <div className="relative h-[300px] w-[300px] sm:h-[360px] sm:w-[360px]">
         <svg
           viewBox="0 0 360 360"
@@ -248,7 +245,6 @@ export function Speedometer({
             </mask>
           </defs>
 
-          {/* Radial ticks & numbers */}
           {ticks.map((t, idx) => (
             <g key={idx}>
               <line
@@ -281,7 +277,6 @@ export function Speedometer({
             </g>
           ))}
 
-          {/* Base Track Arc */}
           <path
             d={trackPath}
             fill="none"
@@ -290,7 +285,6 @@ export function Speedometer({
             strokeLinecap="round"
           />
 
-          {/* Feathered Outer Glow Trail */}
           {activePath && (
             <motion.path
               d={activePath}
@@ -306,7 +300,6 @@ export function Speedometer({
             />
           )}
 
-          {/* Crisp Primary Active Arc */}
           {activePath && (
             <motion.path
               d={activePath}
@@ -321,7 +314,6 @@ export function Speedometer({
             />
           )}
 
-          {/* Animated Electric Energy Trail (always mounted & masked to prevent animation restarts) */}
           <g
             mask="url(#electricTrailMask)"
             style={{
@@ -329,7 +321,6 @@ export function Speedometer({
               transition: "opacity 220ms ease",
             }}
           >
-            {/* Soft neon outer aura */}
             <path
               d={trackPath}
               fill="none"
@@ -339,7 +330,6 @@ export function Speedometer({
               strokeLinecap="round"
               filter="url(#electricGlow)"
             />
-            {/* Thin neon energy core filament */}
             <path
               d={trackPath}
               fill="none"
@@ -348,7 +338,6 @@ export function Speedometer({
               strokeOpacity={0.85}
               strokeLinecap="round"
             />
-            {/* Continuous flowing electric current */}
             <path
               d={trackPath}
               fill="none"
@@ -359,7 +348,6 @@ export function Speedometer({
               filter="url(#electricGlow)"
               className="speedora-electric-flow"
             />
-            {/* Subtle traveling energy pulses */}
             <path
               d={trackPath}
               fill="none"
@@ -373,7 +361,6 @@ export function Speedometer({
             />
           </g>
 
-          {/* Synchronized Leading Energy Tip */}
           {tipPos && (
             <g className="pointer-events-none">
               <circle
@@ -395,7 +382,6 @@ export function Speedometer({
           )}
         </svg>
 
-        {/* Center Readout inside Gauge */}
         <div className="absolute inset-0 flex flex-col items-center justify-center pt-3 text-center">
           <motion.div
             animate={
@@ -429,7 +415,6 @@ export function Speedometer({
         </div>
       </div>
 
-      {/* Status + Provider / IP Row */}
       <div className="mt-1 flex flex-col items-center gap-2 text-center">
         <div className="flex items-center gap-2 rounded-full border border-white/[0.07] bg-white/[0.03] px-3.5 py-1 text-xs font-medium text-slate-300">
           <span
@@ -464,7 +449,6 @@ export function Speedometer({
         </div>
       </div>
 
-      {/* Iconic Circular Start / Stop / Retest Button (Image 1) */}
       <div className="mt-6 flex items-center gap-4">
         {!isRunning ? (
           <motion.button

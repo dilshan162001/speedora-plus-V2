@@ -2,7 +2,6 @@ export function Footer() {
   return (
     <footer className="mt-auto border-t border-white/[0.06] bg-[#05081d]/90">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
-        {/* Branding */}
         <div className="flex flex-col items-center sm:items-start">
           <div className="flex items-center gap-0.5 font-[family-name:var(--font-display)] text-lg font-extrabold tracking-[0.06em] text-white">
             <span>SPEED</span>
@@ -20,7 +19,6 @@ export function Footer() {
           </p>
         </div>
 
-        {/* Navigation Links */}
         <nav
           className="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-slate-400"
           aria-label="Footer"
@@ -39,7 +37,6 @@ export function Footer() {
           </a>
         </nav>
 
-        {/* Copyright */}
         <p className="text-xs text-slate-500">
           © Tharusha Dilshan 2026. All rights reserved.
         </p>

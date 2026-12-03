@@ -192,7 +192,6 @@ function buildCurvedPath(
     ];
   }
 
-  // Subtle perpendicular curve control point (bends northward/upward gently)
   const midLat = (lat1 + lat2) / 2;
   const midLon = (lon1 + lon2) / 2;
   const offsetScale = 0.18;
@@ -357,7 +356,6 @@ export function ServerLocationMapCanvas({
           serverLon={serverLocation?.lon ?? null}
         />
 
-        {/* Curved Animated Connection Line (Visitor -> Cloudflare Server) */}
         {curvePoints && (
           <>
             <Polyline
@@ -383,7 +381,6 @@ export function ServerLocationMapCanvas({
           </>
         )}
 
-        {/* POINT A: Visitor Location */}
         {hasVisitor && visitorLocation.lat !== null && visitorLocation.lon !== null && (
           <Marker position={[visitorLocation.lat, visitorLocation.lon]} icon={visitorIcon}>
             <Popup>
@@ -403,7 +400,6 @@ export function ServerLocationMapCanvas({
           </Marker>
         )}
 
-        {/* POINT B: Connected Cloudflare Edge Server */}
         {hasServer && serverLocation?.lat != null && serverLocation?.lon != null && (
           <Marker position={[serverLocation.lat, serverLocation.lon]} icon={serverIcon}>
             <Popup>

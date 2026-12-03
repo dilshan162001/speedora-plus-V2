@@ -28,7 +28,7 @@ export interface SuitabilityCategory {
   shortLabel: string;
   title: string;
   subtitle: string;
-  score: number | null; // 0-100 when test completed, null when idle
+  score: number | null;
   rating: "Excellent" | "Good" | "Fair" | "Poor" | null;
 }
 

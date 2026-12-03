@@ -122,7 +122,6 @@ export function SpeedDashboard({
       id="speed-test"
       className="relative overflow-hidden py-10 sm:py-14 lg:py-16"
     >
-      {/* Ambient Radial Spotlight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-55 blur-3xl"
@@ -133,7 +132,6 @@ export function SpeedDashboard({
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -146,7 +144,6 @@ export function SpeedDashboard({
           
         </motion.div>
 
-        {/* Error Banner */}
         {error && (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
@@ -162,9 +159,7 @@ export function SpeedDashboard({
           </motion.div>
         )}
 
-        {/* 3-Column Dashboard Grid (Image 1 Layout) */}
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
-          {/* Left Column: Connection Metadata + Mini Waveform */}
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
@@ -195,7 +190,6 @@ export function SpeedDashboard({
               })}
             </div>
 
-            {/* Bottom-Left Live Sparkline (Image 1) */}
             <div className="speedora-card rounded-2xl p-4">
               <div className="mb-2 flex items-center justify-between text-xs">
                 <span className="font-medium text-slate-300">
@@ -233,7 +227,6 @@ export function SpeedDashboard({
             </div>
           </motion.div>
 
-          {/* Center Column: Circular Speedometer */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -253,7 +246,6 @@ export function SpeedDashboard({
             />
           </motion.div>
 
-          {/* Right Column: Stacked Metric Cards (Download, Upload, Ping, Jitter) */}
           <motion.div
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}

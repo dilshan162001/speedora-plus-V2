@@ -31,7 +31,6 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#060924]/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        {/* Speedora Plus Wordmark (Image 3 style) */}
         <a
           href="#speed-test"
           className="group flex flex-col leading-none focus:outline-none"
@@ -50,7 +49,6 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           </span>
         </a>
 
-        {/* Desktop Navigation */}
         <nav className="hidden items-center gap-2 md:flex" aria-label="Primary">
           {NAV_LINKS.map((item) => {
             const Icon = item.icon;
@@ -69,7 +67,6 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right Controls: Theme Toggle & Mobile Menu Button */}
         <div className="flex items-center gap-2">
           <motion.button
             type="button"
@@ -111,7 +108,6 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
