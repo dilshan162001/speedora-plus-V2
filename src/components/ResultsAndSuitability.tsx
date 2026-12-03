@@ -71,7 +71,6 @@ export function ResultsAndSuitability({
 
   return (
     <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 lg:px-8">
-      {/* Results & Live Throughput Chart Section */}
       <motion.section
         id="results"
         initial={{ opacity: 0, y: 18 }}
@@ -118,7 +117,6 @@ export function ResultsAndSuitability({
           </motion.button>
         </div>
 
-        {/* 4 Summary Metrics */}
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div className="rounded-2xl border border-white/[0.05] bg-white/[0.02] p-4">
             <span className="text-xs font-medium text-slate-400">Download</span>
@@ -166,7 +164,6 @@ export function ResultsAndSuitability({
           </div>
         </div>
 
-        {/* Recharts Throughput Timeline */}
         <div className="mt-6 h-56 w-full rounded-2xl border border-white/[0.05] bg-[#070b22]/70 p-4">
           {samples.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
@@ -236,7 +233,6 @@ export function ResultsAndSuitability({
         </div>
       </motion.section>
 
-      {/* "What this connection is good for" Section (Image 2 Reference) */}
       <motion.section
         id="suitability"
         initial={{ opacity: 0, y: 18 }}
@@ -254,7 +250,6 @@ export function ResultsAndSuitability({
           </p>
         </div>
 
-        {/* Horizontal Bar Chart matching Image 2 */}
         <div className="mb-8 h-56 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
@@ -298,7 +293,6 @@ export function ResultsAndSuitability({
           </ResponsiveContainer>
         </div>
 
-        {/* 5 Activity Rows matching Image 2 */}
         <div className="divide-y divide-white/[0.06] rounded-2xl border border-white/[0.06] bg-[#0a0d18]">
           {suitability.map((item) => {
             const Icon = SUITABILITY_ICONS[item.id] ?? Globe;

@@ -79,7 +79,6 @@ export async function GET(request: NextRequest) {
           colo: code,
         };
 
-        // Look up Cloudflare's official data center directory by colo code
         try {
           const locRes = await fetch("https://speed.cloudflare.com/locations", {
             cache: "force-cache",
@@ -114,7 +113,6 @@ export async function GET(request: NextRequest) {
             }
           }
         } catch {
-          // Keep colo code without inventing coordinates
         }
       } else if (typeof cf.colo === "object" && cf.colo !== null) {
         const code =
@@ -143,7 +141,6 @@ export async function GET(request: NextRequest) {
       }
     }
   } catch {
-    // Gracefully return null serverLocation if Cloudflare meta is unreachable
   }
 
   const payload: NetworkInfoResponse = {

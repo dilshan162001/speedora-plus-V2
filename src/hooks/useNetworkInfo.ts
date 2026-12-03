@@ -141,7 +141,6 @@ export function useNetworkInfo(): ClientNetworkInfo {
           };
         }
       } catch {
-        // Keep colo code without inventing coordinates
       }
 
       return base;
@@ -163,7 +162,6 @@ export function useNetworkInfo(): ClientNetworkInfo {
     let ipLat: number | null = null;
     let ipLon: number | null = null;
 
-    // 1. Query our Next.js Route Handler for request-derived IP/geo headers
     try {
       const res = await fetch("/api/network-info", { cache: "no-store" });
       if (res.ok) {
@@ -188,12 +186,8 @@ export function useNetworkInfo(): ClientNetworkInfo {
         }
       }
     } catch {
-      // Fallback handled below
     }
 
-    // 2. Enrich directly from Cloudflare's public speed-test metadata endpoint
-    // Note: top-level city/region/country/latitude/longitude are visitor IP-based geo;
-    // `colo` identifies the Cloudflare edge data center serving the request.
     try {
       const cfRes = await fetch("https://speed.cloudflare.com/meta", {
         cache: "no-store",
@@ -243,10 +237,8 @@ export function useNetworkInfo(): ClientNetworkInfo {
         }
       }
     } catch {
-      // Keep server-derived info if Cloudflare meta is blocked
     }
 
-    // Detect browser Network Information API if available
     let connectionType = "HTTPS / Direct";
     if (typeof navigator !== "undefined") {
       const nav = navigator as Navigator & {
@@ -307,7 +299,6 @@ export function useNetworkInfo(): ClientNetworkInfo {
     mountedRef.current = true;
     fetchNetworkAndEdgeInfo();
 
-    // Request browser Geolocation API for visitor's actual coordinates
     if (typeof navigator !== "undefined" && "geolocation" in navigator) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -330,7 +321,6 @@ export function useNetworkInfo(): ClientNetworkInfo {
           }
         },
         () => {
-          // Permission denied or unavailable — keep IP-based fallback
         },
         {
           enableHighAccuracy: false,
